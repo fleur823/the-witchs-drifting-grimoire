@@ -151,12 +151,13 @@
   /* 顶部右侧语言切换：纯文字，无框无底 */
   #langBtn{
     position:fixed;right:32px;top:26px;z-index:32;white-space:nowrap;
-    font-family:var(--type);font-size:11px;letter-spacing:.16em;color:var(--ivory-dim);
+    font-family:var(--type);font-size:11px;letter-spacing:.16em;color:rgba(231,220,200,.9);
+    text-shadow:0 0 10px rgba(130,223,255,.28);
     background:none;border:0;padding:8px 4px;cursor:pointer;transition:color .3s,opacity .8s ease;
     opacity:0;
   }
-  body.ready #langBtn{opacity:.85}
-  #langBtn:hover{color:var(--core);opacity:1}
+  body.ready #langBtn{opacity:1}
+  #langBtn:hover{color:var(--core);opacity:1;text-shadow:0 0 14px rgba(130,223,255,.55)}
   /* 复位：仅一枚铭文，双指/滚轮缩放，去掉工具条 */
   #zoomReset{
     position:fixed;right:32px;bottom:66px;z-index:32;
@@ -321,6 +322,7 @@
   #intro .i-enter:hover{color:var(--core);border-color:var(--ivory);background:rgba(16,28,66,.55);box-shadow:0 0 38px rgba(130,223,255,.4);animation:none}
   #intro .i-enter .star{margin-right:9px;font-size:12px;color:var(--glacier);animation:enterStar 6.4s cubic-bezier(.37,0,.63,1) infinite}
   #intro .i-cta-note{font-size:10px;letter-spacing:.1em;font-style:italic;color:rgba(231,220,200,.82);margin-top:9px;text-shadow:0 0 8px rgba(130,223,255,.12)}
+  #intro .i-credit{position:absolute;left:0;right:0;bottom:26px;font-family:var(--type);font-size:10px;letter-spacing:.18em;color:rgba(231,220,200,.5);text-shadow:0 0 8px rgba(130,223,255,.1)}
   body.lang-en #intro .i-title{font-size:28px}
   @media(max-width:520px){
     #intro .i-title{font-size:26px}
@@ -328,6 +330,7 @@
     #intro .i-note{font-size:10.5px;line-height:1.9;margin-top:12px}
     #intro .i-enter{margin-top:30px;padding:12px 24px;font-size:12px}
     #intro .i-en{margin-bottom:22px}
+    #intro .i-credit{bottom:20px;font-size:9px}
   }
 
   /* 进入后的轻引导：两条先后出现，纯铭文，操作后或稍候淡去 */
@@ -398,6 +401,7 @@
   <div class="i-note">They return in the form of spores,<br>scattered across different eras,<br>recognizing one another in the dark.</div>
   <button class="i-enter" id="enterBtn"><span class="star">✧</span>进入浮游之境</button>
   <div class="i-cta-note">Enter the drifting realm</div>
+  <div class="i-credit">Designed by Fleur</div>
 </div>
 
 <div id="hints" aria-hidden="true">
@@ -406,8 +410,8 @@
     <div class="h-en">Follow the scale above to wander through time</div>
   </div>
   <div class="hint" id="hintNode">
-    <div class="h-zh">将女巫灯移近一簇光，点击即可查看详情，读一读它背后的思想</div>
-    <div class="h-en">Bring the lantern near a drifting light, click to read its thought</div>
+    <div class="h-zh">将女巫灯移近一簇生物，点击阅读背后的思想</div>
+    <div class="h-en">Bring the lantern near a living cluster, click to read the thought behind it</div>
   </div>
 </div>
 
@@ -989,8 +993,8 @@ const I18N = {
     },
     hintEra:"✧ 沿着上方的年代刻度漫游，看思想如何随时光显影",
     hintEraEn:"Follow the scale above to wander through time",
-    hintNode:"将女巫灯移近一簇光，点击即可查看详情，读一读它背后的思想",
-    hintNodeEn:"Bring the lantern near a drifting light, click to read its thought",
+    hintNode:"将女巫灯移近一簇生物，点击阅读背后的思想",
+    hintNodeEn:"Bring the lantern near a living cluster, click to read the thought behind it",
     sigH1:"女巫浮游誌",
     sigEn:"The Witch's Drifting Grimoire",
     kicker:"Exhibition label · 展签",
@@ -1027,8 +1031,8 @@ const I18N = {
     },
     hintEra:"✧ Follow the scale above to wander through time",
     hintEraEn:"沿着上方的年代刻度漫游，看思想如何随时光显影",
-    hintNode:"Bring the lantern near a drifting light — click to read its thought",
-    hintNodeEn:"将女巫灯移近一簇光，点击即可查看详情，读一读它背后的思想",
+    hintNode:"Bring the lantern near a living cluster, click to read the thought behind it",
+    hintNodeEn:"将女巫灯移近一簇生物，点击阅读背后的思想",
     sigH1:"The Witch's Drifting Grimoire",
     sigEn:"A drifting constellation of feminist thought",
     kicker:"Exhibition Label",
