@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>女巫浮游誌 · V1 / V2 对照</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#030615;color:#E7DCC8;
+    font-family:"Zhaohua Typewriter",monospace;-webkit-font-smoothing:antialiased}
+  #bar{position:fixed;left:0;right:0;top:0;height:44px;z-index:10;display:flex;align-items:center;
+    justify-content:space-between;padding:0 18px;background:rgba(3,6,21,.92);
+    border-bottom:1px solid rgba(231,220,200,.18);font-size:11px;letter-spacing:.12em}
+  #bar .brand{color:#E7DCC8;opacity:.9}
+  #bar .brand .star{color:#82DFFF;margin-right:7px}
+  #bar .links{display:flex;gap:18px}
+  #bar a{color:rgba(231,220,200,.62);text-decoration:none;transition:color .25s}
+  #bar a:hover{color:#82DFFF}
+  #stage{position:fixed;inset:44px 0 0 0;display:flex}
+  .pane{position:relative;height:100%;overflow:hidden}
+  #p1{width:50%}
+  #p2{width:50%;border-left:1px solid rgba(231,220,200,.22)}
+  .pane iframe{width:100%;height:100%;border:0;display:block;background:#030615}
+  .tag{position:absolute;top:12px;left:14px;z-index:5;font-size:10px;letter-spacing:.16em;
+    color:rgba(231,220,200,.78);pointer-events:none;text-shadow:0 0 10px #030615}
+  #p2 .tag{left:auto;right:14px}
+  #split{position:fixed;top:44px;bottom:0;left:50%;width:1px;z-index:8;background:rgba(231,220,200,.35);cursor:ew-resize}
+  #split::after{content:"✧";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(231,220,200,.4);border-radius:50%;background:#030615;color:#82DFFF;font-size:12px}
+  #tabs{display:none}
+  @media(max-width:760px){
+    #bar{padding:0 12px;font-size:10px}
+    #bar .brand{letter-spacing:.06em}
+    #bar .links{gap:10px}
+    #stage{display:block}
+    #p1,#p2{position:absolute;inset:0;width:100%;border:0}
+    #p2{display:none}
+    #split{display:none}
+    #tabs{display:flex;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:12;
+      background:rgba(3,6,21,.9);border:1px solid rgba(231,220,200,.28);padding:3px}
+    #tabs button{font-family:inherit;font-size:11px;letter-spacing:.14em;color:rgba(231,220,200,.6);
+      background:none;border:0;padding:7px 16px;cursor:pointer}
+    #tabs button.on{color:#82DFFF}
+    body.show-v2 #p1{display:none}
+    body.show-v2 #p2{display:block}
+  }
+</style>
+</head>
+<body>
+<div id="bar">
+  <div class="brand"><span class="star">✧</span>HERBARIUM NOCTURNUM · 女巫浮游誌 · V1 / V2</div>
+  <div class="links">
+    <a href="../index.html" target="_blank">打开 V1 完整版 ↗</a>
+    <a href="../v2/index.html" target="_blank">打开 V2 完整版 ↗</a>
+  </div>
+</div>
+<div id="stage">
+  <div class="pane" id="p1"><div class="tag">V1 · 当前线上</div><iframe src="../index.html" title="V1 当前线上"></iframe></div>
+  <div class="pane" id="p2"><div class="tag">V2 · 优化对照</div><iframe src="../v2/index.html" title="V2 优化对照"></iframe></div>
+</div>
+<div id="split"></div>
+<div id="tabs"><button id="t1" class="on">V1 原版</button><button id="t2">V2 优化版</button></div>
+<script>
+  const split=document.getElementById("split"),p1=document.getElementById("p1"),p2=document.getElementById("p2");
+  let dragging=false;
+  split.addEventListener("pointerdown",e=>{dragging=true;split.setPointerCapture(e.pointerId)});
+  addEventListener("pointermove",e=>{
+    if(!dragging)return;
+    const x=Math.max(0.18,Math.min(0.82,e.clientX/innerWidth));
+    p1.style.width=(x*100)+"%";p2.style.width=((1-x)*100)+"%";split.style.left=(x*100)+"%";
+  });
+  split.addEventListener("pointerup",()=>dragging=false);
+  const t1=document.getElementById("t1"),t2=document.getElementById("t2");
+  t1.onclick=()=>{document.body.classList.remove("show-v2");t1.classList.add("on");t2.classList.remove("on")};
+  t2.onclick=()=>{document.body.classList.add("show-v2");t2.classList.add("on");t1.classList.remove("on")};
+</script>
+</body>
+</html>
