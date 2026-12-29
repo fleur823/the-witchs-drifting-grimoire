@@ -1204,9 +1204,10 @@ function bellTexture(spec,seed){
     // 真实水母伞盖：中心顶色（暖、带生殖腺/口腕的光）→ 中段过渡 → 伞缘冷色化进夜水
     const grad=ctx.createRadialGradient(m,m,3,m,m,m);
     grad.addColorStop(0,`rgba(${Math.min(255,cr+30)},${Math.min(255,cg+30)},${Math.min(255,cb+24)},0.72)`);
-    grad.addColorStop(.26,`rgba(${cr},${cg},${cb},0.56)`);
-    grad.addColorStop(.56,`rgba(${Math.round(cr*.45+rr*.55)},${Math.round(cg*.45+rg*.55)},${Math.round(cb*.45+rb*.55)},0.38)`);
-    grad.addColorStop(.82,`rgba(${rr},${rg},${rb},0.2)`);
+    grad.addColorStop(.24,`rgba(${cr},${cg},${cb},0.56)`);
+    grad.addColorStop(.50,`rgba(${Math.round(cr*.45+rr*.55)},${Math.round(cg*.45+rg*.55)},${Math.round(cb*.45+rb*.55)},0.36)`);
+    grad.addColorStop(.70,`rgba(${rr},${rg},${rb},0.12)`);
+    grad.addColorStop(.86,`rgba(${rr},${rg},${rb},0.02)`);
     grad.addColorStop(1,`rgba(${rr},${rg},${rb},0)`);
     ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
     // 伞顶的一簇暖色口腕光（真实水母透视出的内部器官）
@@ -1218,7 +1219,7 @@ function bellTexture(spec,seed){
     ctx.save();ctx.translate(m,m);
     for(let i=0;i<72;i++){
       const a=(i/72)*Math.PI*2+(hash(seed+"f"+i)-.5)*.05;
-      const r0=5+hash(seed+"r"+i)*10, r1=m*(.66+hash(seed+"R"+i)*.28);
+      const r0=5+hash(seed+"r"+i)*10, r1=m*(.52+hash(seed+"R"+i)*.26);
       ctx.beginPath();ctx.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);
       ctx.quadraticCurveTo(Math.cos(a+.045)*(r0+r1)/2,Math.sin(a+.045)*(r0+r1)/2,Math.cos(a)*r1,Math.sin(a)*r1);
       ctx.strokeStyle=`rgba(${Math.min(255,rr+55)},${Math.min(255,rg+55)},${Math.min(255,rb+45)},${0.08+hash(seed+"o"+i)*0.13})`;
@@ -1256,18 +1257,18 @@ function bellTexture(spec,seed){
 
 /* 钟体几何：更浅、更柔的伞形，边缘带轻微起伏，UV 为平面极坐标 */
 function bellGeometry(radius,seed){
-  const seg=48,rings=14;
+  const seg=96,rings=18;
   const pos=[],uv=[],idx=[];
   for(let j=0;j<=rings;j++){
     const t=j/rings;
     for(let i=0;i<=seg;i++){
       const a=(i/seg)*Math.PI*2;
-      // 伞缘轻微不规则波浪：低频主波 + 两道高频细波，越靠伞缘越明显
-      const wobble=1+Math.sin(a*5+hash(seed)*6)*0.075*t+Math.sin(a*9+hash(seed+"q"))*0.035*t+Math.sin(a*15+hash(seed+"w"))*0.018*t;
+      // 伞缘柔和的低频起伏：去掉会拉出锯齿尖齿的高频波，且只在靠近伞缘处轻微显现
+      const wobble=1+Math.sin(a*4+hash(seed)*6)*0.045*t*t+Math.sin(a*7+hash(seed+"q"))*0.012*t*t;
       const rr=radius*t*wobble;
       const x=Math.cos(a)*rr, z=Math.sin(a)*rr;
       const dome=radius*(0.44*Math.pow(Math.max(0,1-t*t),0.8))-radius*0.06*Math.pow(t,3)
-        +Math.sin(a*7+hash(seed+"e"))*0.022*radius*t*t; // 伞缘起伏
+        +Math.sin(a*3+hash(seed+"e"))*0.008*radius*t*t; // 伞缘极轻起伏
       pos.push(x,dome,z);
       uv.push(0.5+Math.cos(a)*t*0.5,0.5+Math.sin(a)*t*0.5);
     }
