@@ -45,32 +45,43 @@
   /* 古老的女巫灯：跟随指针的暖色光晕，照到哪簇，哪簇在灯下显影 */
   canvas{cursor:none}
   #lamp{
-    position:fixed;left:0;top:0;width:360px;height:360px;pointer-events:none;z-index:24;
+    position:fixed;left:0;top:0;width:440px;height:440px;pointer-events:none;z-index:24;
     transform:translate(-50%,-50%);opacity:0;transition:opacity .6s ease;
+    /* 多级平滑衰减的高斯式柔光，向外自然渐隐至完全透明，无可见边缘 */
     background:radial-gradient(circle,
-      rgba(255,226,176,.09) 0%,
-      rgba(255,196,130,.055) 13%,
-      rgba(240,152,90,.025) 32%,
-      rgba(240,152,90,0) 62%);
+      rgba(255,228,180,.075) 0%,
+      rgba(255,220,166,.068) 6%,
+      rgba(255,210,152,.056) 12%,
+      rgba(252,198,140,.044) 18%,
+      rgba(248,186,128,.033) 24%,
+      rgba(244,174,116,.024) 30%,
+      rgba(240,162,106,.016) 37%,
+      rgba(240,152,90,.010) 44%,
+      rgba(240,152,90,.005) 51%,
+      rgba(240,152,90,.002) 58%,
+      rgba(240,152,90,0) 66%,
+      rgba(240,152,90,0) 100%);
+    -webkit-mask-image:radial-gradient(circle,#000 0%,#000 24%,rgba(0,0,0,.55) 44%,transparent 70%);
+    mask-image:radial-gradient(circle,#000 0%,#000 24%,rgba(0,0,0,.55) 44%,transparent 70%);
     mix-blend-mode:screen;will-change:transform;
   }
-  body.lamp-on #lamp{opacity:.78}
+  body.lamp-on #lamp{opacity:.72}
   #lamp::before{
-    content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;
+    content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;
     transform:translate(-50%,-50%);
-    background:radial-gradient(circle,#fff2d2 0%,#ffc97e 46%,rgba(255,175,95,0) 100%);
-    box-shadow:0 0 12px 3px rgba(255,196,124,.24),0 0 44px 14px rgba(240,155,88,.11);
+    background:radial-gradient(circle,#fff2d2 0%,#ffc97e 42%,rgba(255,175,95,0) 100%);
+    box-shadow:0 0 10px 2px rgba(255,196,124,.18),0 0 34px 10px rgba(240,155,88,.07),0 0 68px 22px rgba(240,155,88,.025);
     animation:lampFlicker 5.2s ease-in-out infinite;
   }
   #lamp::after{
-    content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;border-radius:50%;
-    transform:translate(-50%,-50%);border:1px solid rgba(255,214,158,.11);
-    box-shadow:0 0 0 6px rgba(255,214,158,.018);
+    content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(255,214,158,0) 38%,rgba(255,214,158,.05) 56%,rgba(255,214,158,0) 100%);
   }
   @keyframes lampFlicker{
-    0%,100%{opacity:.72;transform:translate(-50%,-50%) scale(1)}
-    43%{opacity:.86;transform:translate(-50%,-50%) scale(1.07)}
-    71%{opacity:.64;transform:translate(-50%,-50%) scale(.96)}
+    0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}
+    43%{opacity:.82;transform:translate(-50%,-50%) scale(1.06)}
+    71%{opacity:.62;transform:translate(-50%,-50%) scale(.96)}
   }
   /* 一条极细的旧金边框，像古星图的铜版压线 */
   .frame{position:fixed;inset:14px;border:1px solid var(--gold);pointer-events:none;z-index:25}
@@ -293,25 +304,22 @@
   #intro .i-en{font-size:13px;letter-spacing:.08em;font-style:italic;color:rgba(231,220,200,.88);margin-bottom:30px;text-shadow:0 0 12px rgba(130,223,255,.18)}
   #intro .i-body{font-size:15px;line-height:2.2;letter-spacing:.08em;color:var(--lbl-ink)}
   #intro .i-note{font-size:11.5px;line-height:1.95;letter-spacing:.05em;font-style:italic;color:rgba(231,220,200,.9);margin-top:14px;text-shadow:0 0 10px rgba(130,223,255,.14)}
-  /* 呼吸灯按钮：一吸一呼的舒缓起伏（缓升、短驻、缓落、留白），像深水里一息一息亮起的女巫灯 */
+  /* 呼吸灯按钮：单一对称的正弦式一吸一呼，无中途停顿，像深水里一息一息亮起的女巫灯 */
   @keyframes enterBreath{
-    0%  {border-color:rgba(231,220,200,.24);box-shadow:0 0 8px rgba(130,223,255,.05),inset 0 0 8px rgba(130,223,255,.03)}
-    28% {border-color:rgba(130,223,255,.52);box-shadow:0 0 22px rgba(130,223,255,.22),0 0 46px rgba(85,241,208,.08),inset 0 0 15px rgba(130,223,255,.08)}
-    42% {border-color:rgba(130,223,255,.66);box-shadow:0 0 28px rgba(130,223,255,.28),0 0 56px rgba(85,241,208,.11),inset 0 0 18px rgba(130,223,255,.10)}
-    56% {border-color:rgba(130,223,255,.48);box-shadow:0 0 18px rgba(130,223,255,.16),0 0 38px rgba(85,241,208,.06),inset 0 0 13px rgba(130,223,255,.06)}
-    100%{border-color:rgba(231,220,200,.24);box-shadow:0 0 8px rgba(130,223,255,.05),inset 0 0 8px rgba(130,223,255,.03)}
+    0%,100%{border-color:rgba(231,220,200,.22);box-shadow:0 0 6px rgba(130,223,255,.04),0 0 12px rgba(85,241,208,.015),inset 0 0 6px rgba(130,223,255,.02)}
+    50%    {border-color:rgba(130,223,255,.56);box-shadow:0 0 28px rgba(130,223,255,.26),0 0 58px rgba(85,241,208,.10),inset 0 0 18px rgba(130,223,255,.10)}
   }
-  @keyframes enterStar{0%,100%{opacity:.55;text-shadow:0 0 5px rgba(130,223,255,.3)}42%{opacity:1;text-shadow:0 0 14px rgba(130,223,255,.85)}}
+  @keyframes enterStar{0%,100%{opacity:.52;text-shadow:0 0 5px rgba(130,223,255,.28)}50%{opacity:1;text-shadow:0 0 15px rgba(130,223,255,.9)}}
   #intro .i-enter{
     margin-top:38px;font-family:var(--type);font-size:13px;letter-spacing:.18em;
     color:var(--ivory);background:rgba(8,14,36,.34);border:1px solid var(--gold);
     padding:13px 30px;cursor:pointer;position:relative;
-    animation:enterBreath 5.8s ease-in-out infinite;
+    animation:enterBreath 6.4s cubic-bezier(.37,0,.63,1) infinite;
     transition:color .4s,border-color .4s,background .4s,box-shadow .4s;
   }
   #intro .i-enter::after{content:"";position:absolute;inset:4px;border:1px solid rgba(231,220,200,.12);pointer-events:none}
-  #intro .i-enter:hover{color:var(--core);border-color:var(--ivory);background:rgba(16,28,66,.55);box-shadow:0 0 38px rgba(130,223,255,.4);animation-play-state:paused}
-  #intro .i-enter .star{margin-right:9px;font-size:12px;color:var(--glacier);animation:enterStar 5.8s ease-in-out infinite}
+  #intro .i-enter:hover{color:var(--core);border-color:var(--ivory);background:rgba(16,28,66,.55);box-shadow:0 0 38px rgba(130,223,255,.4);animation:none}
+  #intro .i-enter .star{margin-right:9px;font-size:12px;color:var(--glacier);animation:enterStar 6.4s cubic-bezier(.37,0,.63,1) infinite}
   #intro .i-cta-note{font-size:10px;letter-spacing:.1em;font-style:italic;color:rgba(231,220,200,.82);margin-top:9px;text-shadow:0 0 8px rgba(130,223,255,.12)}
   body.lang-en #intro .i-title{font-size:28px}
   @media(max-width:520px){
@@ -1352,24 +1360,29 @@ function planktonMaterial(col,seed,scale){
   });
 }
 
-/* 名牌纹理：极光夜蓝底月白字，只在靠近时显影；按语言切换主/副标题 */
+/* 名牌纹理：更深的夜蓝底＋柔光外晕＋更亮更大的月白字，靠近时清晰可读；按语言切换主/副标题 */
 function labelTexture(n,colHex,lang){
   const isEn=(lang||LANG)==="en";
   const primary=isEn?n.en:n.name;
   const secondary=isEn?n.name:n.en;
   return canvasTex(512,130,(ctx,w,h)=>{
-    ctx.fillStyle="rgba(8,14,36,0.84)";ctx.fillRect(16,12,480,106);
-    ctx.strokeStyle="rgba(231,220,200,0.28)";ctx.lineWidth=1;ctx.strokeRect(16,12,480,106);
+    // 外扩柔光，让铭牌从发光的水母背景中浮出来
+    ctx.save();
+    ctx.shadowColor="rgba(4,9,26,.95)";ctx.shadowBlur=18;
+    ctx.fillStyle="rgba(6,11,30,0.94)";ctx.fillRect(16,12,480,106);
+    ctx.restore();
+    ctx.strokeStyle="rgba(231,220,200,0.44)";ctx.lineWidth=1;ctx.strokeRect(16,12,480,106);
     ctx.fillStyle=colHex;ctx.fillRect(16,12,3,106);
     ctx.textAlign="center";
-    ctx.fillStyle="#82DFFF";ctx.font="14px 'Zhaohua Typewriter',monospace";
+    ctx.shadowColor="rgba(4,9,26,.9)";ctx.shadowBlur=6;
+    ctx.fillStyle="#9BE8FF";ctx.font="15px 'Zhaohua Typewriter',monospace";
     ctx.fillText("FIG. "+n.fig+"  ·  "+n.year,256,38);
-    let fs=28;ctx.font=fs+"px 'Zhaohua Typewriter',monospace";
-    while(ctx.measureText(primary).width>452&&fs>16){fs-=1;ctx.font=fs+"px 'Zhaohua Typewriter',monospace"}
-    ctx.fillStyle="#E7DCC8";ctx.fillText(primary,256,75);
-    let fs2=15;ctx.font=fs2+"px 'Zhaohua Typewriter',monospace";
-    while(ctx.measureText(secondary).width>452&&fs2>11){fs2-=1;ctx.font=fs2+"px 'Zhaohua Typewriter',monospace"}
-    ctx.fillStyle="rgba(231,220,200,.62)";ctx.fillText(secondary,256,102);
+    let fs=34;ctx.font=fs+"px 'Zhaohua Typewriter',monospace";
+    while(ctx.measureText(primary).width>452&&fs>18){fs-=1;ctx.font=fs+"px 'Zhaohua Typewriter',monospace"}
+    ctx.fillStyle="#F4EADB";ctx.fillText(primary,256,78);
+    let fs2=17;ctx.font=fs2+"px 'Zhaohua Typewriter',monospace";
+    while(ctx.measureText(secondary).width>452&&fs2>12){fs2-=1;ctx.font=fs2+"px 'Zhaohua Typewriter',monospace"}
+    ctx.fillStyle="rgba(231,220,200,.84)";ctx.fillText(secondary,256,105);
   });
 }
 
@@ -1598,9 +1611,9 @@ NODES.forEach((n,i)=>{
   const planktonMat=planktonMaterial(tentCol,n.id+"pl",1);
   g.add(new THREE.Points(pGeo,planktonMat));
 
-  // 靠近才显影的名牌
+  // 靠近才显影的名牌：贴近伞顶、略微放大，不再悬浮在远处
   const label=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTexture(n,spec.rim,LANG),transparent:true,depthWrite:false,opacity:0}));
-  label.position.set(0,bellR+0.96,0);label.scale.set(2.15,0.55,1);g.add(label);
+  label.position.set(0,bellR*0.44+0.42,0);label.scale.set(2.45,0.63,1);g.add(label);
 
   // 极小的罗马编号（常驻、克制，作为标本序号）
   const numTex=canvasTex(96,96,(ctx,w,h)=>{
@@ -1704,6 +1717,8 @@ function closeCard(){
   // 关闭详情：微光逐渐扩散到周围（阅读留下痕迹）
   ripple(activeId);
   panel.classList.remove("open");activeId=null;syncVisual();
+  // 首次读完并关闭一条思想介绍后，才引出时间轴的新手引导
+  setTimeout(revealEraHint,650);
 }
 // 点击卡片外的空白处关闭标本弹窗（拖拽旋转视角时不误关）
 // 记录按下瞬间卡片是否已打开：这样「点水母打开卡片」的那一次点击不会被同一次 pointerup 误判为点空白关闭
@@ -1869,9 +1884,9 @@ function applyLamp(){
   if(focus)LINKS.forEach(l=>{if(l[0]===focus)linked.add(l[1]);if(l[1]===focus)linked.add(l[0])});
   const R=Math.min(innerWidth,innerHeight)*0.3;
   let bestId=null,bestLit=0;
-
+  const litMap={};
+  // 第一遍：先算出灯光到每只水母的照度，找出唯一被照亮的那一簇
   Object.entries(nodeObjs).forEach(([id,o])=>{
-    // 节点中心投影到屏幕
     projV.copy(o.g.position);projV.y+=0.1;projV.project(camera);
     const sx=(projV.x*0.5+0.5)*innerWidth,sy=(-projV.y*0.5+0.5)*innerHeight;
     let lit=0;
@@ -1879,8 +1894,13 @@ function applyLamp(){
       const d=Math.hypot(sx-lamp.x,sy-lamp.y);
       const u=Math.max(0,1-d/R);lit=u*u*(3-2*u);
     }
+    litMap[id]=lit;
     if(lit>bestLit){bestLit=lit;bestId=id}
+  });
+  const hoverPick=bestLit>0.45?bestId:null;
 
+  Object.entries(nodeObjs).forEach(([id,o])=>{
+    const lit=litMap[id];
     const isF=id===focus,isL=linked.has(id);
     const eraOut=eraFilter!=="all"&&!inEra(id,eraFilter);
     let halo,core,kiss,bell,bell2,tent,plk,num,label;
@@ -1894,7 +1914,7 @@ function applyLamp(){
       tent=dim?0.2:(isF?1.5:1.0);
       plk=dim?0.18:(isF?1.2:0.8);
       num=dim?0.1:0.3;
-      label=isF?0.98:0;
+      label=isF?1:0;
     }else{
       const L=eraOut?lit*0.25:lit;
       halo=0.18+L*0.54;
@@ -1905,7 +1925,8 @@ function applyLamp(){
       tent=0.85+L*0.95;
       plk=0.62+L*0.72;
       num=0.24+L*0.34;
-      label=eraOut?0:(L>0.42?(L-0.42)/0.58*0.98:0);
+      // 只为灯光正下方唯一的可点击簇显影铭牌，清晰且不会重叠
+      label=eraOut?0:(id===hoverPick?1:0);
     }
     // 残影：非当前年代的个体退为极微弱的幽灵，仍可被微光唤起一线关联
     if(eraOut&&!focus){halo*=0.16;core*=0.14;bell*=0.2;bell2*=0.16;tent*=0.16;plk*=0.14;num*=0.25;label=0}
@@ -1921,7 +1942,7 @@ function applyLamp(){
     o.num.material.opacity+=(num*df-o.num.material.opacity)*0.16;
   });
   // 灯照到的簇作为点击候选（比 ray 命中球更贴合「照亮哪簇点哪簇」）
-  hoverId=bestLit>0.45?bestId:null;
+  hoverId=hoverPick;
 }
 
 /* ============================================================
@@ -1974,7 +1995,7 @@ function animate(){
   applyLamp();
   // 名牌平滑显影
   Object.entries(nodeObjs).forEach(([id,o])=>{
-    o.label.material.opacity+=(o.labelTarget-o.label.material.opacity)*0.12;
+    o.label.material.opacity+=(o.labelTarget-o.label.material.opacity)*0.18;
   });
   // 雾片缓慢呼吸
   mist.forEach(m=>{m.s.material.opacity=m.base*(0.8+0.2*Math.sin(t*0.35+m.phase))});
@@ -1997,7 +2018,7 @@ function animate(){
 animate();
 /* 初始启动界面：常驻，只有点击「提灯」按钮才进入；随后先后浮现轻引导 */
 const intro=document.getElementById("intro");
-let hintNodeDone=false,hintEraDone=false;
+let hintNodeDone=false,hintEraDone=false,eraHintShown=false;
 function showHint(id){
   const el=document.getElementById(id);
   if(el){el.classList.remove("fade");el.classList.add("show")}
@@ -2008,6 +2029,13 @@ function fadeHint(id){
   const el=document.getElementById(id);
   if(el){el.classList.remove("show");el.classList.add("fade")}
 }
+// 时间轴引导只在「首次点开思想介绍并关闭」后浮现一次，点过年代刻度即淡去
+function revealEraHint(){
+  if(eraHintShown||hintEraDone||!introDone)return;
+  eraHintShown=true;
+  setTimeout(()=>{if(!hintEraDone)showHint("hintEra")},250);
+  setTimeout(()=>{if(!hintEraDone)fadeHint("hintEra")},9200);
+}
 function endIntro(){
   if(introDone)return;
   introDone=true;
@@ -2016,11 +2044,9 @@ function endIntro(){
   if(cv){cv.style.opacity="0";setTimeout(()=>cv.remove(),2100)}
   document.body.classList.add("ready");
   setTimeout(()=>intro.remove(),1500);
-  // 两条引导先后出现，不同屏：先看水母（点开即淡去），再看时间轴（点过即淡去）
+  // 进入后先只提示「将女巫灯移近一簇光」；时间轴引导留到读完第一条思想并关闭后再出现
   setTimeout(()=>{if(!hintNodeDone)showHint("hintNode")},1400);
   setTimeout(()=>{if(!hintNodeDone)fadeHint("hintNode")},7600);
-  setTimeout(()=>{if(!hintEraDone)showHint("hintEra")},8600);
-  setTimeout(()=>{if(!hintEraDone)fadeHint("hintEra")},15600);
 }
 function beginIntro(){
   introShown=true;introStart=performance.now();
